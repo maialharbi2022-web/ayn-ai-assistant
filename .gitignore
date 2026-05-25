@@ -1,0 +1,448 @@
+You are an expert senior Flutter, AI, and accessibility engineer.
+
+Create a complete mobile application named “AYN” for visually impaired Arabic-speaking users.
+
+The app must be built using:
+- Flutter / Dart
+- Clean Architecture
+- Firebase Authentication
+- Firebase Firestore
+- Firebase Storage if needed
+- Firebase Realtime Database or Firestore for volunteer sessions
+- Camera package for live camera feed
+- Speech-to-Text for Arabic voice commands
+- Text-to-Speech for Arabic audio feedback
+- Tesseract OCR or ML Kit Text Recognition for OCR
+- Translation service for non-Arabic text to Arabic
+- TensorFlow Lite / YOLOv8 model integration placeholder for object detection, currency recognition, color detection, and obstacle detection
+- Vibration and audio alerts for obstacles
+- WebRTC or Agora placeholder for live volunteer assistance
+
+Application language:
+- Arabic first
+- Right-to-left interface
+- Fully accessible for blind users
+- Minimal visual dependency
+- Large buttons only as backup
+- Main control through Arabic voice commands
+
+Main user types:
+1. Visually Impaired User
+2. Volunteer
+
+Core features required:
+
+1. Voice Command System
+The user must control the entire app using Arabic commands such as:
+- "اقرأ النص"
+- "ما هذا؟"
+- "صف المكان"
+- "ما لون هذا؟"
+- "كم قيمة العملة؟"
+- "أين هاتفي؟"
+- "نبهني بالعوائق"
+- "أحتاج متطوع"
+- "توقف"
+The system must listen, recognize Arabic speech, map the command to the correct function, and respond using Arabic text-to-speech.
+
+2. Live Camera Analysis
+The app must open the mobile camera and capture live frames.
+Frames are sent to the AI processing layer.
+The camera should support:
+- start camera
+- stop camera
+- capture frame
+- stream frames for real-time detection
+
+3. Arabic OCR
+When the user says "اقرأ النص":
+- Capture camera frame
+- Extract Arabic or visible text
+- If text is Arabic, read it aloud in Arabic
+- If text is non-Arabic, translate it into Arabic then read it aloud
+
+4. Object Detection
+When the user says "ما هذا؟":
+- Analyze the camera frame
+- Detect common objects
+- Return object names in Arabic
+- Speak the result clearly
+
+5. Scene Description
+When the user says "صف المكان":
+- Analyze the scene
+- Generate a short, simple Arabic description
+- Example: "أمامك طاولة وعلى يمينك كرسي ويوجد باب في الخلف"
+
+6. Saudi Currency Recognition
+When the user says "كم قيمة العملة؟":
+- Detect Saudi Riyal banknotes or coins
+- Return denomination in Arabic
+- Example: "هذه ورقة خمسين ريال سعودي"
+
+7. Color Detection
+When the user says "ما لون هذا؟":
+- Detect dominant color in camera frame
+- Return the color name in Arabic
+
+8. Lost Object Finder
+When the user says "أين هاتفي؟" or "أين المفاتيح؟":
+- Search for the requested object in the camera frame
+- If found, provide direction:
+  - "العنصر أمامك"
+  - "العنصر على اليمين"
+  - "العنصر على اليسار"
+  - "اقترب قليلًا"
+- If not found, say:
+  - "لم أتمكن من العثور على العنصر، حرّك الكاميرا ببطء"
+
+9. Obstacle Detection
+When enabled:
+- Continuously analyze frames
+- Detect nearby obstacles
+- Alert the user using:
+  - Arabic voice warning
+  - vibration
+  - short sound alert
+Examples:
+- "انتبه، يوجد عائق أمامك"
+- "انتبه، يوجد عائق قريب من الجهة اليمنى"
+
+10. Volunteer Assistance
+When the user says "أحتاج متطوع":
+- Create volunteer help request
+- Search for available volunteer
+- Connect user with volunteer
+- Volunteer can view live camera stream
+- Volunteer can speak with the user
+- If no volunteer available, say:
+  - "لا يوجد متطوع متاح حاليًا، سأعيد المحاولة لاحقًا"
+
+11. Volunteer App Side
+Create screens for volunteer:
+- Login
+- Register
+- Availability toggle
+- Incoming help requests
+- Accept request
+- Live session screen
+- End session
+- Points counter
+
+12. User Settings
+Allow customization:
+- Voice speed
+- Volume
+- Preferred language: Arabic default
+- Vibration on/off
+- Obstacle sensitivity
+- Volunteer assistance on/off
+
+13. Database Design
+Create Firestore collections:
+
+users:
+- userId
+- name
+- email
+- role: blind_user or volunteer
+- preferredLanguage
+- voiceSpeed
+- vibrationEnabled
+- obstacleSensitivity
+- createdAt
+
+volunteers:
+- volunteerId
+- fullName
+- email
+- status: available / busy / offline
+- points
+- createdAt
+
+voiceSessions:
+- sessionId
+- blindUserId
+- volunteerId nullable
+- sessionType
+- startTime
+- endTime
+- notes
+
+detectionEvents:
+- eventId
+- sessionId
+- eventType
+- inputData
+- outputMessage
+- confidence
+- eventTime
+
+volunteerRequests:
+- requestId
+- blindUserId
+- status: pending / accepted / ended / cancelled
+- assignedVolunteerId
+- createdAt
+
+14. Architecture
+Use the following folder structure:
+
+lib/
+  main.dart
+  app.dart
+
+  core/
+    constants/
+      app_strings.dart
+      app_colors.dart
+      arabic_commands.dart
+    services/
+      firebase_service.dart
+      speech_to_text_service.dart
+      text_to_speech_service.dart
+      camera_service.dart
+      vibration_service.dart
+      translation_service.dart
+      permission_service.dart
+    utils/
+      command_mapper.dart
+      accessibility_helper.dart
+
+  features/
+    auth/
+      data/
+      domain/
+      presentation/
+
+    blind_user/
+      presentation/
+        home_screen.dart
+        voice_assistant_screen.dart
+        camera_assistant_screen.dart
+        settings_screen.dart
+
+    volunteer/
+      presentation/
+        volunteer_home_screen.dart
+        volunteer_requests_screen.dart
+        volunteer_session_screen.dart
+
+    ai/
+      services/
+        vision_engine.dart
+        ocr_module.dart
+        object_detection_module.dart
+        currency_recognition_module.dart
+        color_recognition_module.dart
+        obstacle_detection_module.dart
+        scene_description_module.dart
+      models/
+        detection_result.dart
+        detected_object.dart
+        obstacle.dart
+        color_info.dart
+        currency_note.dart
+
+    volunteer_support/
+      services/
+        volunteer_service.dart
+        live_session_service.dart
+
+15. Important Classes Required
+
+Create these classes:
+
+AYNAppController
+- startVoiceSession()
+- handleCommand(String command)
+- startCamera()
+- stopCamera()
+- speak(String message)
+- requestVolunteer()
+- enableObstacleMode()
+- disableObstacleMode()
+
+SpeechToTextService
+- initialize()
+- listenArabic()
+- stopListening()
+
+TextToSpeechService
+- initializeArabic()
+- speakArabic(String text)
+- stop()
+
+CameraService
+- initializeCamera()
+- startStream()
+- captureFrame()
+- dispose()
+
+VisionEngine
+- analyzeFrame()
+- readText()
+- identifyObjects()
+- recognizeCurrency()
+- recognizeColor()
+- describeScene()
+- detectObstacles()
+- findObject(String objectName)
+
+OCRModule
+- extractTextFromImage()
+- detectLanguage()
+- translateToArabicIfNeeded()
+
+ObjectDetectionModule
+- detectObjects()
+
+CurrencyRecognitionModule
+- recognizeSARCurrency()
+
+ColorRecognitionModule
+- detectDominantColor()
+
+ObstacleDetectionModule
+- detectNearbyObstacles()
+
+VolunteerService
+- createHelpRequest()
+- findAvailableVolunteer()
+- acceptRequest()
+- startSession()
+- endSession()
+
+16. UI Requirements
+Design simple Arabic RTL screens:
+
+Screen 1: Splash Screen
+- App name: AYN
+- Subtitle: عينك الذكية
+
+Screen 2: Role Selection
+- مستخدم كفيف أو ضعيف بصر
+- متطوع
+
+Screen 3: Login/Register
+- Email
+- Password
+- Name
+- Role
+
+Screen 4: Blind User Home
+Large accessible buttons:
+- بدء المساعد الصوتي
+- تشغيل الكاميرا
+- قراءة النص
+- وصف المكان
+- التعرف على الأشياء
+- التعرف على العملة
+- معرفة اللون
+- البحث عن غرض
+- طلب متطوع
+- الإعدادات
+
+Screen 5: Voice Assistant
+- Big microphone button
+- Text area showing recognized command
+- Text area showing system response
+- Always auto-speak response
+
+Screen 6: Camera Assistant
+- Live camera preview
+- Voice feedback
+- Stop button
+
+Screen 7: Volunteer Home
+- Toggle availability
+- Current status
+- Points
+
+Screen 8: Volunteer Requests
+- List of incoming requests
+- Accept button
+
+Screen 9: Live Volunteer Session
+- User camera stream placeholder
+- Voice communication placeholder
+- End session button
+
+Screen 10: Settings
+- Voice speed slider
+- Vibration switch
+- Obstacle sensitivity slider
+- Language selection
+
+17. Accessibility Requirements
+- Use Semantics widgets in Flutter
+- All buttons must have semantic labels
+- RTL layout
+- Large touch targets
+- High contrast
+- Arabic TTS feedback after each action
+- No feature should depend only on visual interaction
+
+18. Error Handling
+The app must handle:
+- Camera permission denied
+- Microphone permission denied
+- No internet
+- No volunteer available
+- AI detection failed
+- OCR failed
+- Low confidence result
+- Firebase errors
+
+Arabic error messages:
+- "لم أتمكن من الوصول إلى الكاميرا"
+- "لم أتمكن من سماع الأمر، حاول مرة أخرى"
+- "لم أتمكن من فهم المشهد بوضوح"
+- "الاتصال بالإنترنت غير متوفر"
+- "لا يوجد متطوع متاح حاليًا"
+
+19. Output Requirements
+Generate:
+- Complete Flutter project code
+- All Dart files
+- pubspec.yaml with dependencies
+- Firebase integration placeholder
+- AI modules with clear placeholder methods ready for real model integration
+- Clean comments explaining where to add YOLOv8 / TensorFlow Lite / OCR models
+- Arabic UI
+- Working navigation
+- Working voice command flow
+- Working TTS responses
+- Mock AI responses if real models are not available
+- Firestore database functions
+- Volunteer request workflow
+
+20. Dependencies to include in pubspec.yaml:
+- firebase_core
+- firebase_auth
+- cloud_firestore
+- firebase_storage
+- camera
+- speech_to_text
+- flutter_tts
+- permission_handler
+- vibration
+- image
+- google_mlkit_text_recognition
+- translator
+- tflite_flutter
+- provider or flutter_bloc
+- uuid
+
+21. Coding Style
+- Write clean, production-level code
+- Use null safety
+- Use async/await correctly
+- Add try/catch blocks
+- Separate UI from business logic
+- Use services and controllers
+- Make the project easy to extend
+
+Now generate the complete Flutter application code file by file.
+Do not skip essential files.
+Start with pubspec.yaml, then main.dart, then the folder structure and all core files.
